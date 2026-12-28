@@ -31,7 +31,7 @@ button.go{background:var(--go);color:var(--goink);border-color:var(--go)}button.
   <label>내 이름<input id="name" maxlength="10" autocomplete="nickname" placeholder="10자 이내"></label>
   <section><h2>코드로 참가하기</h2><div style="display:grid;grid-template-columns:1fr 90px;gap:8px"><input id="code" autocapitalize="characters" autocomplete="off" aria-label="테이블 코드" placeholder="코드 10자리"><button id="join">참가</button></div><div id="tables" style="display:grid;gap:8px"></div></section>
   <section><h2>새 테이블 만들기</h2>
-    <div class="seg"><button id="mApp" aria-pressed="true">앱이 카드 배분<small>휴대전화만 있으면 됩니다</small></button><button id="mReal" aria-pressed="false">실물 카드 사용<small>앱은 베팅과 칩만 계산합니다</small></button></div>
+    <div class="seg"><button id="mReal" aria-pressed="true">실물 카드 사용<small>앱은 베팅과 칩만 계산합니다</small></button><button id="mApp" aria-pressed="false">앱이 카드 배분<small>휴대전화만 있으면 됩니다</small></button></div>
     <div class="three"><label>시작 칩<input id="start" inputmode="numeric" value="10000"></label><label>스몰 블라인드<input id="sb" inputmode="numeric" value="50"></label><label>빅 블라인드<input id="bb" inputmode="numeric" value="100"></label></div>
     <button class="go" id="create" disabled>테이블 만들기</button></section>
   <p class="dim">칩은 점수일 뿐이며 현금 가치가 없습니다.</p>
@@ -99,7 +99,7 @@ const who=new URLSearchParams(location.search).get('p')||'';
 const LS={get(k){try{return localStorage.getItem('hd_'+who+k)}catch{return null}},set(k,v){try{localStorage.setItem('hd_'+who+k,v)}catch{}}};
 const uid=()=>[...crypto.getRandomValues(new Uint8Array(9))].map(b=>(b%36).toString(36)).join('');
 let pid=LS.get('pid');if(!pid){pid=uid();LS.set('pid',pid)}
-let S=null,room=null,code='',online=false,pend=null,mode='app',busy=false,shown=true,rOpen=false,key='',sel=[],mt;
+let S=null,room=null,code='',online=false,pend=null,mode='real',busy=false,shown=true,rOpen=false,key='',sel=[],mt;
 const say=(t,ms=3200)=>{$('msg').textContent=t;$('msg').hidden=false;clearTimeout(mt);mt=setTimeout(()=>$('msg').hidden=true,ms)};
 const num=i=>{const v=$(i).value.replace(/[,\s]/g,'');return /^\d+$/.test(v)?Number(v):NaN};
 const wait=ms=>new Promise(r=>setTimeout(r,ms));
