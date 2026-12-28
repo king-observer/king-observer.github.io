@@ -1,6 +1,6 @@
-// 공개 MQTT 중계 서버 두 곳에 같은 상태를 보관한다. 내용은 테이블 코드에서 만든 키로 암호화한다.
+// 공개 MQTT 중계 서버 여러 곳에 같은 상태를 보관한다. 내용은 테이블 코드에서 만든 키로 암호화한다.
 (function(){
-const HOSTS=['wss://broker.emqx.io:8084/mqtt','wss://broker.hivemq.com:8884/mqtt'];
+const HOSTS=['wss://mqtt.eclipseprojects.io:443/mqtt','wss://broker.emqx.io:8084/mqtt','wss://broker.hivemq.com:8884/mqtt'];
 const AL='23456789ABCDEFGHJKMNPQRSTUVWXYZ',enc=new TextEncoder(),dec=new TextDecoder();
 const code=()=>{let s='';while(s.length<10){const b=crypto.getRandomValues(new Uint8Array(1))[0];if(b<248)s+=AL[b%31]}return s};
 const clean=v=>{const m=String(v||'').toUpperCase().split('#').pop().replace(/[^0-9A-Z]/g,'');return m.length===10?m:''};
